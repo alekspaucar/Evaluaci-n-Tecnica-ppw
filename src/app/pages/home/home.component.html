@@ -1,0 +1,19 @@
+<app-header />
+
+<main class="min-h-screen container mx-auto px-4 py-8">
+  <app-hero [total]="items().length" />
+
+  @if (loading()) {
+    <div class="flex justify-center items-center py-20">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+  } @else {
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (item of items(); track item.id) {
+        <app-card [item]="item" [total]="items().length" />
+      }
+    </section>
+  }
+</main>
+
+<app-footer />
